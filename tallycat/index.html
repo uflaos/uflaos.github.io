@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Cat: the tally counter you pet</title>
+<meta name="description" content="Tally Cat is a tally counter for iPhone and Apple Watch. Tap your kitten to count laps, reps, cups of water, anything. No account, works offline.">
+<meta name="theme-color" content="#fbf4fb">
+<meta property="og:title" content="Tally Cat: the tally counter you pet">
+<meta property="og:description" content="Count anything by petting a kitten. iPhone, widgets and Apple Watch. No account, works offline.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --fg: #2a2233; --muted: #6f6479; --bg: #fbf8fd; --card: #ffffff; --line: rgba(90,58,106,.14);
+    --accent: #b2459b; --pink: #ff7fb6; --pink-deep: #d4558f; --on-pink: #fff;
+    --hero-a: #f3e3ff; --hero-b: #ffe3f0; --band: #f4ecf8;
+    --shadow: 0 18px 40px rgba(90,58,106,.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #f1eaf6; --muted: #a99db4; --bg: #17121c; --card: #241c2c; --line: rgba(241,234,246,.14);
+      --accent: #ea86d3; --hero-a: #2c1d3a; --hero-b: #3a1f33; --band: #1e1726;
+      --shadow: 0 18px 40px rgba(0,0,0,.5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  h1, h2, h3, .brand { font-family: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--fg); text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  nav .links a { margin-left: 18px; text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--muted); }
+  nav .links a:hover { color: var(--accent); }
+
+  .hero { background: linear-gradient(180deg, var(--hero-a), var(--hero-b)); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.05; margin: 12px 0 16px; font-weight: 800; }
+  .hero h1 span { color: var(--pink-deep); }
+  @media (prefers-color-scheme: dark) { .hero h1 span { color: var(--pink); } }
+  .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34ch; margin: 0 0 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--pink); color: var(--on-pink); text-decoration: none; font-weight: 800; font-family: ui-rounded, -apple-system, sans-serif; padding: 14px 26px; border-radius: 999px; box-shadow: 0 5px 0 var(--pink-deep); transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--pink-deep); }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .sub { font-size: .9rem; color: var(--muted); margin-top: 14px; }
+  .phone { border-radius: 38px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid #2a2233; background: #2a2233; }
+  .hero .phone { max-width: 290px; margin: 0 auto; transform: rotate(3deg); }
+
+  section { padding: 64px 0; }
+  section h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0 0 12px; text-align: center; font-weight: 800; }
+  section .intro { text-align: center; color: var(--muted); max-width: 52ch; margin: 0 auto 36px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+  .card .ico { font-size: 1.9rem; line-height: 1; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  .band { background: var(--band); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .split.flip .shot { order: 2; }
+  .split h2 { text-align: left; }
+  .split p { color: var(--muted); }
+  .shot .phone { max-width: 300px; margin: 0 auto; }
+  .shot .pic { max-width: 300px; margin: 0 auto; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+
+  .pro { text-align: center; }
+  .pro .box { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 32px 22px; max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; text-align: left; }
+  .pro .box img { border-radius: 20px; }
+  .pro ul { padding: 0; margin: 0 0 14px; list-style: none; }
+  .pro li { padding: 4px 0; }
+  .pro li::before { content: "\2713"; color: var(--accent); font-weight: 800; margin-right: 10px; }
+  .price { font-family: ui-rounded, sans-serif; font-weight: 800; font-size: 1.1rem; }
+
+  .cta { text-align: center; background: linear-gradient(180deg, var(--hero-a), var(--hero-b)); }
+  .cta img.app { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 16px; box-shadow: var(--shadow); }
+
+  #help { max-width: 720px; margin: 0 auto; }
+  #help h2 { text-align: left; font-size: 1.8rem; margin-bottom: 20px; }
+  .help-item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; margin: 0 0 14px; }
+  .help-item h3 { font-size: 1.1rem; margin: 0 0 6px; color: var(--accent); }
+  .help-item p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: var(--fg); }
+  .help-link { margin: 20px 0 0; font-weight: 700; }
+
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 32px 20px 56px; }
+
+  @media (max-width: 760px) {
+    .hero .wrap, .split, .pro .box { grid-template-columns: 1fr; }
+    .hero .wrap { text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .hero .phone { transform: none; max-width: 240px; }
+    .split.flip .shot { order: 0; }
+    .split h2 { text-align: center; }
+    .split { text-align: center; }
+    .grid { grid-template-columns: 1fr; }
+    .pro .box { text-align: center; }
+    .pro .box img { max-width: 200px; margin: 0 auto; }
+    nav .links a:not(.keep) { display: none; }
+    section { padding: 44px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap" style="display:block;padding-bottom:0">
+    <nav>
+      <a class="brand" href="#top"><img src="img/icon.png" alt="Tally Cat app icon" width="36" height="36">Tally Cat</a>
+      <div class="links"><a href="#features">Features</a><a href="#help">Help</a><a class="keep" href="#contact">Contact</a></div>
+    </nav>
+  </div>
+  <div class="wrap" id="top">
+    <div>
+      <h1>Count anything.<br><span>Pet the kitten.</span></h1>
+      <p class="lead">Tally Cat is a tally counter for iPhone and Apple Watch where every tap is a happy little pat.</p>
+      <a class="btn" href="#download" aria-label="Download Tally Cat on the App Store (coming soon)">
+        Download on the App Store
+      </a>
+      <p class="sub">Free to use. Coming soon to iPhone and Apple Watch.</p>
+    </div>
+    <div class="phone"><img src="img/hero.jpg" width="549" height="760" alt="Four kittens in polaroid photos wearing heart-shaped sunglasses, round glasses, a crown, bows and a bow tie" fetchpriority="high"></div>
+  </div>
+</header>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <h2>Counting, but cuter</h2>
+    <p class="intro">Laps, reps, cups of water, visitors through the door. Give each thing its own kitten and watch the number go up.</p>
+    <div class="grid">
+      <div class="card"><div class="ico" aria-hidden="true">🐾</div><h3>Tap to count</h3><p>One big tap, a little haptic and a happy purr. Counting is instant, with nothing in the way.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true">📈</div><h3>Every count is remembered</h3><p>Each tap is saved with its time, so you can undo, see your history by day and export it any time.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true">⌚</div><h3>Widgets and Apple Watch</h3><p>Count from the Home Screen, a watch complication or a Shortcut without opening the app.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true">🔒</div><h3>Private by design</h3><p>No account and no sign-up. Your counts live on your device and the app works offline.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true">🎀</div><h3>Dress Up</h3><p>Pick a coat, a room color and an outfit: bows, crowns, glasses and more for each kitten.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true">💾</div><h3>Your data is yours</h3><p>Export to CSV or JSON and restore a backup on any device. Free for everyone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="shot"><div class="phone"><img src="img/album.jpg" width="760" height="1368" alt="The pet album: a grid of polaroid photos, each with a kitten, a counter name and its count" loading="lazy"></div></div>
+    <div>
+      <h2>Your pet album</h2>
+      <p>Every counter is a polaroid in your album, with its own kitten and room color. Rearrange them, archive the ones you are finished with and see at a glance what you counted last.</p>
+      <p>Pick from a litter of kittens, each with her own eyes, markings and wardrobe.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split flip">
+    <div class="shot"><div class="phone"><img src="img/pet.jpg" width="760" height="1290" alt="A white kitten with a pink bow smiling as she is petted, with hearts and the message Nice! That's counting" loading="lazy"></div></div>
+    <div>
+      <h2>She loves it</h2>
+      <p>Pet her and she purrs, squints and sends up hearts. Leave her alone and she looks around, yawns, chases butterflies and dozes off.</p>
+      <p>Prefer calm? Tally Cat follows iOS Reduce Motion, and you can lock a counter so nothing gets counted by accident.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band pro">
+  <div class="wrap">
+    <h2>Tally Cat Pro</h2>
+    <p class="intro">The app is free. One purchase unlocks the rest, with no subscription.</p>
+    <div class="box">
+      <img src="img/pro.jpg" width="760" height="1226" alt="The Tally Cat Pro screen: a calico kitten on a cushion with the list of Pro benefits" loading="lazy">
+      <div>
+        <ul>
+          <li>No ads, ever</li>
+          <li>Unlimited counters (free has room for 3)</li>
+          <li>Every Dress Up outfit</li>
+        </ul>
+        <p class="price">$2.99, once. Yours to keep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="download">
+  <div class="wrap">
+    <img class="app" src="img/icon.png" width="96" height="96" alt="Tally Cat app icon: a kitten face with tally marks" loading="lazy">
+    <h2>Ready to start counting?</h2>
+    <p class="intro" style="margin-bottom:24px">Tally Cat is coming soon to the App Store.</p>
+    <a class="btn" href="#" aria-label="Download Tally Cat on the App Store (coming soon)">
+      Download on the App Store
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" id="help">
+    <h2>Help</h2>
+    <div class="help-item"><h3>Restore Pro on a new device.</h3><p>Open Settings in Tally Cat and tap Restore Purchases, signed in with the same Apple Account you bought it with.</p></div>
+    <div class="help-item"><h3>Back up your counts.</h3><p>Use Export in Settings to save a JSON backup to Files, and restore it on any device.</p></div>
+    <div class="help-item"><h3>Watch not updating.</h3><p>Open Tally Cat on your iPhone once. Taps made on the watch while the phone is away are kept and sent when they reconnect. Watch widgets take 15+ minutes to update the app but starting the Tally Cat watch app will make it sync immediately.</p></div>
+    <div class="help-item"><h3>Change ad privacy choices.</h3><p>Settings &gt; Ad privacy choices in the app, or iOS Settings &gt; Privacy &amp; Security &gt; Tracking.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Tally Cat &copy; 2026 &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="mailto:mobileappguy@gmail.com">Contact</a></p>
+  <p>Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc.</p>
+</footer>
+</body>
+</html>
