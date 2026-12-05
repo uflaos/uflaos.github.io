@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Food Facts data in Nutrishe</title>
+<!-- DRAFT, not legal advice. Check the wording against https://wiki.openfoodfacts.org/ODBL_License before publishing. Fill every TODO. -->
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.55; max-width: 44rem; margin: 0 auto; padding: 1.25rem; color: #1c1c1e; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  a { color: #1a6b3c; }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } a { color: #7fd19b; } }
+</style>
+</head>
+<body>
+
+<h1>Open Food Facts data in Nutrishe</h1>
+
+<p>Nutrishe's packaged-food search and barcode lookup use data from <strong>Open Food Facts</strong> (<a href="https://world.openfoodfacts.org">world.openfoodfacts.org</a>), a free, open database of food products made by volunteers.</p>
+
+<h2>Licence and attribution</h2>
+<ul>
+  <li>The Open Food Facts database is available under the <strong>Open Database License (ODbL) 1.0</strong>: <a href="https://opendatacommons.org/licenses/odbl/1.0/">opendatacommons.org/licenses/odbl/1.0</a></li>
+  <li>Its individual contents are under the <strong>Database Contents License (DbCL) 1.0</strong>: <a href="https://opendatacommons.org/licenses/dbcl/1.0/">opendatacommons.org/licenses/dbcl/1.0</a></li>
+</ul>
+<p>The Open Food Facts data in Nutrishe is a derived database, so it is offered under the same ODbL licence. To ask for a copy of it, write to support@shroomies.app.</p>
+
+<h2>How the data was filtered</h2>
+<p>Nutrishe keeps only products that pass these rules, and drops the rest:</p>
+<ul>
+  <li>The barcode is a UPC-A barcode (12 digits, or 13 digits with a leading 0).</li>
+  <li>The product has a name and energy (kcal) per 100 g, and is not marked as having no nutrition data.</li>
+  <li>The product has no hard data-quality error flagged by Open Food Facts, and its serving size is not zero.</li>
+  <li>The product has a brand. Brand names are cleaned up (HTML entities decoded, accents converted to ASCII, Title Case) and variants of one brand are merged. Brands that appear on only one product are dropped.</li>
+</ul>
+<p>Values are kept in the units Open Food Facts uses, grams per 100 g, and rounded to fixed decimal places.</p>
+<p>Open Food Facts data is contributed by volunteers and may be incomplete or out of date. It has no allergen information in Nutrishe.</p>
+
+<p><a href="privacy.html">Privacy policy</a> &middot; <a href="support.html">Support</a></p>
+
+</body>
+</html>
