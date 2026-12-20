@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Source file. Edit this, then run: python3 -I docs/website/_work/build.py --html -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutrition Menu: a food diary for iPhone</title>
+<meta name="description" content="Nutrition Menu is a food diary for iPhone. Describe breakfast, photograph lunch, scan a snack and build dinner from 280+ restaurant menus. Free, no account, no ads.">
+<link rel="canonical" href="https://shroomies.app/nutrition/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f9f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070908" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6840812880">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nutrition Menu">
+<meta property="og:url" content="https://shroomies.app/nutrition/">
+<meta property="og:title" content="Nutrition Menu: one day, four meals, a few taps">
+<meta property="og:description" content="A food diary for iPhone. Describe it, photograph it, scan it or pick it off the menu. Free, no account, no ads.">
+<meta property="og:image" content="https://shroomies.app/nutrition/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nutrition Menu app icon and the Today screen with a calorie ring and macros.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/today-540.webp" type="image/webp">
+<style>
+:root{
+  --bg:#f7f9f8;--bg2:#ffffff;--fg:#0b0d0c;--mut:#5b625e;--line:#e3e7e4;--card:#ffffff;
+  --g:#18ad3c;--gd:#14792f;--o:#f08a00;--b:#2f6fe4;--v:#7c4dff;--r:#e2457a;
+  --acc:var(--g);--glow-a:.30;--frame:#1b1d1c;
+  --badge-bg:#0b0d0c;--badge-fg:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#070908;--bg2:#0d100e;--fg:#f3f5f4;--mut:#9ba39f;--line:#1f2421;--card:#0f1311;
+  --g:#2bd15a;--gd:#2bd15a;--o:#ff9f0a;--b:#5b97ff;--v:#a07cff;--r:#ff6b98;
+  --glow-a:.42;--frame:#262a28;--badge-bg:#f3f5f4;--badge-fg:#000;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gd)}
+img,video{display:block;max-width:100%}
+.w{max-width:74rem;margin:0 auto;padding:0 max(1.25rem,env(safe-area-inset-left))}
+.skip{position:absolute;left:-999px;top:0;background:var(--bg2);color:var(--fg);padding:.6rem 1rem;z-index:20;border-radius:8px}
+.skip:focus{left:.5rem;top:.5rem}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:10;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.nav .w{display:flex;align-items:center;gap:1.4rem;height:3.5rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.05rem;color:var(--fg);text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav nav{margin-left:auto}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0 .4rem 0 0;padding:0}
+.nav ul a{color:var(--mut);text-decoration:none;font-size:.92rem}
+.nav ul a:hover{color:var(--fg)}
+
+/* App Store badge (replaced by Apple's artwork when img/app-store-badge.svg exists) */
+.badge{display:inline-flex;align-items:center;gap:.55rem;background:var(--badge-bg);color:var(--badge-fg);border-radius:13px;padding:.55rem 1.15rem .55rem .95rem;text-decoration:none;font-size:.74rem;line-height:1.1;text-align:left}
+.badge b{display:block;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+.badge .apple{width:1.55rem;height:1.55rem;fill:currentColor}
+.badge.small{padding:.38rem .8rem .38rem .65rem;border-radius:10px;font-size:.62rem}
+.badge.small b{font-size:.9rem}.badge.small .apple{width:1.1rem;height:1.1rem}
+span.badge{cursor:default}
+.badge-img{display:inline-flex;flex-direction:column;align-items:center;gap:.35rem;line-height:0;text-decoration:none}
+.badge-img img{height:54px;width:auto}.badge-img.small img{height:36px}
+.badge-img small{line-height:1;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.badge-img.small small{display:none}
+@media (prefers-color-scheme:dark){.badge-img img{box-shadow:0 0 0 1px #3a3f3c;border-radius:9px}.badge-img.small img{border-radius:6px}}
+
+/* phone frame */
+.ph{position:relative;box-sizing:content-box;width:min(280px,66vw);aspect-ratio:540/1174;border-radius:48px;border:10px solid var(--frame);background:#000;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent),0 60px 120px -50px color-mix(in srgb,var(--acc) calc(var(--glow-a)*200%),transparent);transition:box-shadow .7s ease}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* hero */
+.hero{position:relative;padding:7.5rem 0 4rem;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -10% -20%;height:70%;background:radial-gradient(50% 55% at 50% 60%,color-mix(in srgb,var(--g) calc(var(--glow-a)*100%),transparent),transparent 70%);pointer-events:none}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gd);font-weight:700;margin:0}
+h1{font-size:clamp(2.6rem,9vw,6.6rem);line-height:.95;letter-spacing:-.045em;margin:.7rem 0 1.1rem;font-weight:800}
+.lede{color:var(--mut);font-size:clamp(1.08rem,2.2vw,1.3rem);max-width:34rem;margin:0 auto 1.8rem}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem 1.5rem}
+.note{color:var(--mut);font-size:.88rem;margin:1rem 0 0}
+.watch{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--card);padding:.6rem 1.1rem;border-radius:999px;font-size:.95rem}
+.watch svg{width:.9rem;height:.9rem;fill:currentColor}
+.hero .ph{margin:3.5rem auto 0;position:relative;z-index:1}
+.qr{display:flex;align-items:center;gap:.7rem;color:var(--mut);font-size:.8rem;max-width:12rem;text-align:left;line-height:1.3}
+.qr-code{flex:none;width:72px;height:72px;background:#fff;border-radius:10px;padding:4px}
+.qr-code svg{width:100%;height:100%}
+
+/* story */
+.story-intro{text-align:center;padding:3rem 0 0}
+.story-intro h2,.sec h2{font-size:clamp(2rem,5.4vw,3.6rem);letter-spacing:-.038em;line-height:1.02;margin:0}
+.story-intro p,.sec .sub{color:var(--mut);font-size:1.15rem;max-width:36rem;margin:.9rem auto 0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.stick{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.stick .ph video{opacity:0;transition:opacity .45s ease}
+.stick .ph video.on{opacity:1}
+.step{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:29rem;padding:2rem 0}
+.time{font-variant-numeric:tabular-nums;font-size:.95rem;font-weight:700;color:var(--c)}
+.time i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--c);margin-right:.5rem;font-style:normal;vertical-align:.08rem}
+.step h3{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.02;letter-spacing:-.035em;margin:.5rem 0 .9rem}
+.step p{color:var(--mut);font-size:1.12rem;margin:0}
+.step .fn{font-size:.84rem;margin-top:.9rem}
+.step .inline{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem;padding:0;list-style:none}
+.chips li{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.25rem .7rem}
+
+/* tour video */
+.tour{padding:6rem 0 2rem;text-align:center}
+.tour .ph{margin:2.5rem auto 0;width:min(300px,70vw);aspect-ratio:590/1278;--acc:var(--g)}
+.tour video{object-fit:cover}
+
+/* more */
+.sec{padding:6rem 0 2rem}
+.sec>.w>h2,.sec>.w>.sub{text-align:center}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:3rem 0 0;padding:0;list-style:none}
+.shots li{text-align:center}
+.shots .ph{width:calc(100% - 16px);max-width:234px;margin:0 auto;border-width:8px;border-radius:40px;--acc:var(--c)}
+.shots h3{font-size:1.15rem;margin:1.2rem 0 .25rem;letter-spacing:-.01em}
+.shots p{color:var(--mut);margin:0;font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:3.5rem 0 0}
+.grid div{background:var(--card);padding:1.5rem}
+.grid b{display:block;margin-bottom:.3rem;font-size:1.02rem}
+.grid span{color:var(--mut);font-size:.95rem}
+
+.calm{padding:5rem 0 1rem;text-align:center}
+.calm h2{font-size:clamp(1.8rem,4.4vw,2.8rem);letter-spacing:-.03em;margin:0}
+.calm p{max-width:40rem;margin:.8rem auto 0;color:var(--mut);font-size:1.08rem}
+
+.closing{padding:5rem 0 6rem;text-align:center}
+.closing .card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:36px;padding:4rem 1.5rem}
+.closing .card::before{content:"";position:absolute;inset:-40% -10% auto;height:90%;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--g) calc(var(--glow-a)*70%),transparent),transparent 70%);pointer-events:none}
+.closing img.icon{width:84px;height:84px;border-radius:20px;margin:0 auto 1.2rem;position:relative}
+.closing h2{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.035em;margin:0 0 .6rem;position:relative}
+.closing p{color:var(--mut);margin:0 0 1.6rem;position:relative}
+.closing .cta-row{position:relative}
+
+footer{border-top:1px solid var(--line);padding:2.5rem 0 calc(3rem + env(safe-area-inset-bottom));color:var(--mut);font-size:.88rem}
+footer .w{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:space-between}
+footer p{margin:.25rem 0;max-width:36rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
+footer a{color:var(--fg)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .nav ul{display:none}.nav .badge,.nav .badge-img{margin-left:auto}
+  .hero{padding:6rem 0 3rem}
+  .story{display:block}.stick{display:none}
+  .step{min-height:auto;max-width:none;text-align:center;padding:3.5rem 0 1rem;align-items:center}
+  .step .inline{display:block;margin:2rem auto 0;width:min(260px,68vw)}
+  .chips{justify-content:center}
+  .shots{grid-template-columns:1fr;gap:3rem}
+  .grid{grid-template-columns:1fr 1fr}
+  .qr{display:none}
+}
+@media (max-width:400px){
+  h1{font-size:2.45rem}
+  .grid{grid-template-columns:1fr}
+  .step h3{font-size:1.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .stick .ph video{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="w">
+    <a class="brand" href="#top"><img src="img/icon-128.png" alt="" width="28" height="28">Nutrition Menu</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#day">How it works</a></li>
+      <li><a href="#more">Features</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul></nav>
+    <a class="badge-img small" href="https://apps.apple.com/app/id6840812880"><img src="img/app-store-badge.svg" alt="Pre-order on the App Store" width="120" height="40"></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="w">
+    <p class="eyebrow">A food diary for iPhone</p>
+    <h1>One day.<br>Four meals.<br>A few taps.</h1>
+    <p class="lede">Describe breakfast, photograph lunch, scan a snack and build dinner off the menu. Nutrition Menu keeps up with all of it.</p>
+    <div class="cta-row">
+      <a class="badge-img" href="https://apps.apple.com/app/id6840812880"><img src="img/app-store-badge.svg" alt="Pre-order on the App Store" width="120" height="40"></a>
+      <a class="watch" href="#tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Watch the 30-second tour</a>
+      
+    </div>
+    <p class="note">Free. No account. No ads. For iPhone with iOS 26 or later.</p>
+    <div class="ph rv">
+      <picture>
+        <source type="image/webp" srcset="img/today-540.webp 540w, img/today-1080.webp 1080w" sizes="300px">
+        <img src="img/today-540.jpg" width="540" height="1174" alt="The Nutrition Menu Today screen: 1,127 calories left in a green ring, protein, carbs and fat bars, six of eight cups of water and the day's breakfast and lunch." fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section id="day" aria-labelledby="day-h">
+  <div class="w story-intro">
+    <h2 id="day-h" class="rv">Follow one day.</h2>
+    <p class="rv">Four meals, four ways to log them, and a clear picture of the day at the end.</p>
+  </div>
+  <div class="w story">
+    <div class="stick" aria-hidden="true">
+      <div class="ph" id="stage">
+        <video muted playsinline loop preload="none" data-clip="breakfast" src="media/breakfast.mp4" poster="media/breakfast.jpg"></video>
+        <video muted playsinline loop preload="none" data-clip="lunch" src="media/lunch.mp4" poster="media/lunch.jpg"></video>
+        <video muted playsinline loop preload="none" data-clip="snack" src="media/snack.mp4" poster="media/snack.jpg"></video>
+        <video muted playsinline loop preload="none" data-clip="dinner" src="media/dinner.mp4" poster="media/dinner.jpg"></video>
+        <video muted playsinline loop preload="none" data-clip="evening" src="media/evening.mp4" poster="media/evening.jpg"></video>
+      </div>
+    </div>
+    <div>
+      <article class="step" data-clip="breakfast" style="--c:var(--v)">
+        <span class="time"><i></i>7:40 AM &middot; Breakfast</span>
+        <h3>Say it while the coffee brews.</h3>
+        <p>Type or say &ldquo;two slices of toast and scrambled eggs.&rdquo; Nutrition Menu turns it into foods and amounts for you to check, then logs them in one tap.</p>
+        <ul class="chips"><li>Describe</li><li>Voice</li></ul>
+        <div class="ph inline" style="--acc:var(--v)"><video muted playsinline loop preload="none" data-clip="breakfast" src="media/breakfast.mp4" poster="media/breakfast.jpg" aria-label="Video: describing breakfast, then two foods are added to Breakfast on the Today screen."></video></div>
+      </article>
+      <article class="step" data-clip="lunch" style="--c:var(--g)">
+        <span class="time"><i></i>12:30 PM &middot; Lunch</span>
+        <h3>Snap the plate.</h3>
+        <p>Point the camera at your meal. Nutrition Menu names the dish, estimates calories and macros, and logs it as one item you can adjust.</p>
+        <p class="fn">Photo recognition needs an iPhone with Apple Intelligence. Everything else works on any iPhone with iOS 26.</p>
+        <ul class="chips"><li>Photo scan</li><li>Apple Intelligence</li></ul>
+        <div class="ph inline" style="--acc:var(--g)"><video muted playsinline loop preload="none" data-clip="lunch" src="media/lunch.mp4" poster="media/lunch.jpg" aria-label="Video: a photo of a garden salad is recognized and logged to Lunch."></video></div>
+      </article>
+      <article class="step" data-clip="snack" style="--c:var(--o)">
+        <span class="time"><i></i>3:15 PM &middot; Snack</span>
+        <h3>Scan the can.</h3>
+        <p>Barcodes are looked up online in Open Food Facts. No barcode? Point at the Nutrition Facts label and Nutrition Menu reads the numbers.</p>
+        <ul class="chips"><li>Barcode</li><li>Nutrition Facts label</li></ul>
+        <div class="ph inline" style="--acc:var(--o)"><video muted playsinline loop preload="none" data-clip="snack" src="media/snack.mp4" poster="media/snack.jpg" aria-label="Video: the barcode on a can of Diet Coke is scanned and the drink is logged."></video></div>
+      </article>
+      <article class="step" data-clip="dinner" style="--c:var(--b)">
+        <span class="time"><i></i>7:00 PM &middot; Dinner</span>
+        <h3>Build the bowl you ordered.</h3>
+        <p>Menus from 280+ restaurant chains. Where a chain lets you build your own, pick each ingredient and watch the total add up.</p>
+        <ul class="chips"><li>280+ chains</li><li>Build your own</li></ul>
+        <div class="ph inline" style="--acc:var(--b)"><video muted playsinline loop preload="none" data-clip="dinner" src="media/dinner.mp4" poster="media/dinner.jpg" aria-label="Video: a Chipotle burrito bowl is built with chicken, white rice, black beans and guacamole, reaching 750 calories."></video></div>
+      </article>
+      <article class="step" data-clip="evening" style="--c:var(--r)">
+        <span class="time"><i></i>9:30 PM &middot; Wind down</span>
+        <h3>See the whole day.</h3>
+        <p>Calories, protein, carbs and fat in one ring, water a tap away, and weekly trends and weight in Progress.</p>
+        <ul class="chips"><li>Today</li><li>Water</li><li>Progress</li></ul>
+        <div class="ph inline" style="--acc:var(--r)"><video muted playsinline loop preload="none" data-clip="evening" src="media/evening.mp4" poster="media/evening.jpg" aria-label="Video: the Today screen updates its calorie ring and the eighth cup of water is filled."></video></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="tour-h">
+  <div class="w">
+    <h2 id="tour-h" class="rv" style="font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.035em;margin:0">The whole thing in 30 seconds.</h2>
+    <div class="ph rv"><video controls playsinline preload="none" poster="media/tour.jpg" src="media/tour.mp4" aria-label="30-second tour of Nutrition Menu, with sound effects."></video></div>
+  </div>
+</section>
+
+<section class="sec" id="more" aria-labelledby="more-h">
+  <div class="w">
+    <h2 id="more-h" class="rv">And everything in between.</h2>
+    <p class="sub rv">The small things that make a diary easy to keep.</p>
+    <ul class="shots">
+      <li class="rv" style="--c:var(--o)"><div class="ph"><picture><source type="image/webp" srcset="img/label-540.webp 540w, img/label-1080.webp 1080w" sizes="250px"><img src="img/label-540.jpg" width="540" height="1174" alt="A Nutrition Facts label read by the camera: 230 calories per 2/3 cup serving, with protein, carbs and fat." loading="lazy" decoding="async"></picture></div><h3>Reads the label</h3><p>Packaged food without a barcode match? The label works too.</p></li>
+      <li class="rv" style="--c:var(--b)"><div class="ph"><picture><source type="image/webp" srcset="img/search-540.webp 540w, img/search-1080.webp 1080w" sizes="250px"><img src="img/search-540.jpg" width="540" height="1174" alt="Search results for garden salad, split into Common Foods and restaurant items with calories." loading="lazy" decoding="async"></picture></div><h3>Search that knows food</h3><p>Common Foods, brands and restaurant menus in one search.</p></li>
+      <li class="rv" style="--c:var(--g)"><div class="ph"><picture><source type="image/webp" srcset="img/progress-540.webp 540w, img/progress-1080.webp 1080w" sizes="250px"><img src="img/progress-540.jpg" width="540" height="1174" alt="Progress screen, Macros view: a week of protein, carbs and fat as daily bar charts against their goals, with daily averages." loading="lazy" decoding="async"></picture></div><h3>Progress you can read</h3><p>Calories, macros and weight by week, month or year, without the spreadsheet feel.</p></li>
+    </ul>
+    <div class="grid rv">
+      <div><b>Apple Health</b><span>Write nutrition, water and weight to Health.</span></div>
+      <div><b>iCloud sync</b><span>Keep your diary on your other iPhones, in your own iCloud.</span></div>
+      <div><b>Widgets</b><span>See your day from the Home Screen.</span></div>
+      <div><b>Easy import</b><span>Bring your history from MyFitnessPal, Lose It or Cronometer.</span></div>
+      <div><b>Favorites and recents</b><span>Log the usual in one tap.</span></div>
+      <div><b>Water tracker</b><span>Tap a cup, see the day fill up.</span></div>
+      <div><b>No account</b><span>Open the app and start logging.</span></div>
+      <div><b>No ads</b><span>Free, with unlimited photo and Describe logs.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="calm" aria-labelledby="calm-h">
+  <div class="w">
+    <h2 id="calm-h" class="rv">Built to stay out of your way.</h2>
+    <p class="rv">Your photos are analyzed on your iPhone, and your diary stays there unless you turn on iCloud sync. When you use online search, barcode lookup or Nearby restaurants, the search words, barcode number or location needed for that request are sent. We don't track you. <a href="privacy.html">Read the privacy policy</a>.</p>
+  </div>
+</section>
+
+<!-- Social proof goes here after launch: real App Store reviews or press only. -->
+
+<section class="closing" aria-labelledby="close-h">
+  <div class="w">
+    <div class="card rv">
+      <img class="icon" src="img/icon-128.png" alt="Nutrition Menu app icon" width="84" height="84">
+      <h2 id="close-h">Log tomorrow in a few taps.</h2>
+      <p>Free. No account. No ads. For iPhone with iOS 26 or later.</p>
+      <div class="cta-row"><a class="badge-img" href="https://apps.apple.com/app/id6840812880"><img src="img/app-store-badge.svg" alt="Pre-order on the App Store" width="120" height="40"></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div>
+      <p><strong style="color:var(--fg)">Nutrition Menu</strong></p>
+      <p>&copy; 2026 Nutrition Menu. Nutrition Menu gives general estimates and is not medical advice.</p>
+      <p>Photo recognition requires an iPhone with Apple Intelligence. Apple, the Apple logo, iPhone and Apple Intelligence are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="mailto:support@shroomies.app">support@shroomies.app</a></li>
+      </ul>
+      <p style="margin-top:.8rem">Includes data from <a href="open-food-facts.html">Open Food Facts</a>, available under the Open Database License.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = matchMedia('(min-width: 861px)');
+  function play(v){ if(reduce) return; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+
+  // Reveal on scroll
+  var rio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ rio.observe(el); });
+
+  // Desktop: one pinned phone; the step in the middle of the screen picks the clip and glow.
+  var stage = document.getElementById('stage');
+  var vids = {}; stage.querySelectorAll('video').forEach(function(v){ vids[v.dataset.clip] = v; });
+  var current = null;
+  function show(step){
+    var clip = step.dataset.clip; if(clip === current) return; current = clip;
+    stage.style.setProperty('--acc', getComputedStyle(step).getPropertyValue('--c'));
+    Object.keys(vids).forEach(function(k){
+      var v = vids[k];
+      if(k === clip){ v.classList.add('on'); if(!reduce){ try{ v.currentTime = 0; }catch(e){} } play(v); }
+      else { v.classList.remove('on'); v.pause(); }
+    });
+  }
+  var sio = new IntersectionObserver(function(es){
+    if(!wide.matches) return;
+    es.forEach(function(e){ if(e.isIntersecting) show(e.target); });
+  }, {rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('.step').forEach(function(s){ sio.observe(s); });
+  vids.breakfast.classList.add('on');
+
+  // Phones: each step has its own clip; play it only while it is on screen.
+  var iio = new IntersectionObserver(function(es){
+    if(wide.matches) return;
+    es.forEach(function(e){ var v = e.target; if(e.isIntersecting){ play(v); } else { v.pause(); } });
+  }, {threshold:.35});
+  document.querySelectorAll('.step .inline video').forEach(function(v){
+    iio.observe(v);
+    if(reduce){ v.controls = true; }
+  });
+})();
+</script>
+</body>
+</html>
